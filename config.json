@@ -1,0 +1,7 @@
+{
+  "publicUrl": "https://kazuko.tail3bb4e7.ts.net",
+  "port": 3000,
+  "sheetName": "メイン",
+  "dailyPromptHours": [8, 11, 14, 17, 20, 23],
+  "weeklyPromptCron": "0 21 * * 0"
+}

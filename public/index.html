@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ライフログ</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>ライフログ</h1>
+    <span id="status" class="status">確認中...</span>
+  </header>
+
+  <main>
+    <div id="loginView" class="hidden">
+      <p class="hint">Googleアカウントでログインすると、あなた専用のスプレッドシートが自動で作成されます。</p>
+      <a id="loginLink" href="/auth"><button>Googleでログイン</button></a>
+    </div>
+
+    <div id="appView" class="hidden">
+      <p class="hint">8, 11, 14, 17, 20, 23時に自動で問いかけます。もちろん、いつでも自分から記録できます。</p>
+      <p class="sheetLink"><a id="sheetLink" href="#" target="_blank" rel="noopener">自分の記録シートを開く</a></p>
+      <div class="actions">
+        <button id="manualDaily">今すぐ記録する</button>
+        <button id="manualWeekly">週の振り返りを書く</button>
+      </div>
+      <ul id="log"></ul>
+      <p class="logout"><a href="/logout">ログアウト</a></p>
+    </div>
+  </main>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <p id="modalMessage"></p>
+      <select id="modalColumn">
+        <option value="メモ">メモ（自由記述）</option>
+        <option value="あった / やった">あった / やった</option>
+        <option value="会った">会った</option>
+        <option value="行った / 食べた">行った / 食べた</option>
+        <option value="思った">思った</option>
+      </select>
+      <textarea id="modalText" rows="5" placeholder="自由に書いてください"></textarea>
+      <div class="modal-actions">
+        <button id="modalCancel">あとで</button>
+        <button id="modalSubmit">記録する</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
